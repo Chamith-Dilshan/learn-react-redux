@@ -79,3 +79,7 @@ Installing redux with react
 ````aiignore
 pnpm i redux redux-logger redux-thunk react-redux
 ````
+
+````aiignore
+pnpm install --save @types/redux-logger
+````
