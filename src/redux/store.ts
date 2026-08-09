@@ -1,7 +1,7 @@
 import {createStore} from "redux";
-import pizzaReducer from "./features/pizza/pizza-reducers.ts";
+import rootReducer from "./root-reducer.ts";
 
-export const store = createStore(pizzaReducer)
+export const store = createStore(rootReducer)
 
 export type RootState = ReturnType<typeof store.getState>
 export type AppDispatch = typeof store.dispatch

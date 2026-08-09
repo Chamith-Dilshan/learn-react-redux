@@ -6,7 +6,8 @@ import './App.css'
 import PizzaBox from "./components/PizzaBox.tsx";
 import {Provider} from "react-redux";
 import {store} from "./redux/store.ts";
-import HooksPizzaBox from "./components/HooksContainer.tsx";
+import HooksPizzaBox from "./components/HooksPizzaBox.tsx";
+import BurgerBox from "./components/BurgerBox.tsx";
 
 function App() {
   const [count, setCount] = useState(0)
@@ -20,7 +21,7 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
         <div>
-          <h1>Get started</h1>
+          <h1>Learn React - Redux</h1>
           <p>
             Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
@@ -35,20 +36,28 @@ function App() {
       </section>
 
       <div className="ticks"></div>
-        <Provider store={store}>
-      <section id="next-steps">
-        <div id="docs">
-          {/*Add provider scope to the highest level of the tree you want.*/}
-          {/*usually wrap your entier app inside the main.tsx file*/}
-
-            <PizzaBox/>
-
-        </div>
-        <div id="social">
-            <HooksPizzaBox />
-        </div>
-      </section>
-    </Provider>
+        {/*Add provider scope to the highest level of the tree you want.*/}
+        {/*usually wrap your entier app inside the main.tsx file*/}
+      <Provider store={store}>
+          {/*Pizza Section*/}
+          <section id="next-steps">
+            <div id="docs">
+                <PizzaBox/>
+            </div>
+            <div id="social">
+                <HooksPizzaBox />
+            </div>
+          </section>
+          {/*Burger Section*/}
+          <section id="next-steps">
+              <div id="docs">
+                  <BurgerBox/>
+              </div>
+              {/*<div id="social">*/}
+              {/*    <HooksPizzaBox />*/}
+              {/*</div>*/}
+          </section>
+      </Provider>
 
       <div className="ticks"></div>
       <section id="spacer"></section>
