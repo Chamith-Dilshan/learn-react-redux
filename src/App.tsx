@@ -6,7 +6,7 @@ import './App.css'
 import PizzaBox from "./components/PizzaBox.tsx";
 import {Provider} from "react-redux";
 import {store} from "./redux/store.ts";
-import HooksContainer from "./components/HooksContainer.tsx";
+import HooksPizzaBox from "./components/HooksContainer.tsx";
 
 function App() {
   const [count, setCount] = useState(0)
@@ -45,7 +45,7 @@ function App() {
 
         </div>
         <div id="social">
-            <HooksContainer />
+            <HooksPizzaBox />
         </div>
       </section>
     </Provider>
