@@ -6,6 +6,7 @@ import './App.css'
 import PizzaBox from "./components/PizzaBox.tsx";
 import {Provider} from "react-redux";
 import {store} from "./redux/store.ts";
+import HooksContainer from "./components/HooksContainer.tsx";
 
 function App() {
   const [count, setCount] = useState(0)
@@ -34,19 +35,20 @@ function App() {
       </section>
 
       <div className="ticks"></div>
-
+        <Provider store={store}>
       <section id="next-steps">
         <div id="docs">
           {/*Add provider scope to the highest level of the tree you want.*/}
           {/*usually wrap your entier app inside the main.tsx file*/}
-          <Provider store={store}>
+
             <PizzaBox/>
-          </Provider>
-        </div>
-        <div id="social">
 
         </div>
+        <div id="social">
+            <HooksContainer />
+        </div>
       </section>
+    </Provider>
 
       <div className="ticks"></div>
       <section id="spacer"></section>
