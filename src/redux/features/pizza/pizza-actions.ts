@@ -1,7 +1,6 @@
-import {ORDER_PIZZA} from "./pizza-types.ts";
+import { ORDER_PIZZA, type OrderPizzaAction } from "./pizza-types";
 
-export const orderPizza = () =>{
-    return{
-        type:ORDER_PIZZA
-    }
-}
+
+export const orderPizza = (): OrderPizzaAction => ({
+  type: ORDER_PIZZA,
+});

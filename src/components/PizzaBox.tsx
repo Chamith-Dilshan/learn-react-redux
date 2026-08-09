@@ -1,7 +1,13 @@
 import {orderPizza} from "../redux";
 import {connect} from "react-redux";
+import type { AppDispatch, RootState } from "../redux/store";
 
-const pizzaBox = (props) => {
+type PizzaBoxProps = {
+  pizzaBase: number;
+  orderPizza: () => void;
+};
+
+const pizzaBox = (props: PizzaBoxProps) => {
     console.log(props)
   return(
       <div>
@@ -19,13 +25,13 @@ const pizzaBox = (props) => {
   )
 }
 
-const mapStateToProps =(state) =>{
+const mapStateToProps =(state:RootState) =>{
     return{
         pizzaBase: state.pizzaBase
     }
 }
 
-const mapDispatchToProps=(dispatch)=>{
+const mapDispatchToProps=(dispatch: AppDispatch)=>{
     return{
         orderPizza: () => dispatch(orderPizza())
     }
