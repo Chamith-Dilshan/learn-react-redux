@@ -9,7 +9,7 @@ type PizzaBoxProps = {
 
 // connect is a HOC(higher order component) so you should separate pure component from HOC.
 // yeah, put them in separate files.
-const PizzaBox = (props: PizzaBoxProps) => {
+const PizzaCard = (props: PizzaBoxProps) => {
     console.log(props)
   return(
       <div>
@@ -39,4 +39,4 @@ const mapDispatchToProps=(dispatch: AppDispatch)=>{
     }
 }
 
-export default connect(mapStateToProps,mapDispatchToProps)(PizzaBox);
+export default connect(mapStateToProps,mapDispatchToProps)(PizzaCard);

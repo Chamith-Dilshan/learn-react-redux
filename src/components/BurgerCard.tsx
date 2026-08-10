@@ -1,6 +1,6 @@
 import {connect} from "react-redux";
 import type { AppDispatch, RootState } from "../redux/store";
-import {orderBurger} from "../redux/features/burger/burger-actions.ts";
+import {orderBurger} from "../redux";
 
 type BurgerBoxProps = {
     burgerBase: number;
@@ -9,7 +9,7 @@ type BurgerBoxProps = {
 
 // connect is a HOC(higher order component) so you should separate pure component from HOC.
 // yeah, put them in separate files.
-const BurgerBox = (props: BurgerBoxProps) => {
+const BurgerCard = (props: BurgerBoxProps) => {
     console.log(props)
     return(
         <div>
@@ -35,8 +35,8 @@ const mapStateToProps =(state:RootState) =>{
 
 const mapDispatchToProps=(dispatch: AppDispatch)=>{
     return{
-        orderBurger: () => dispatch(orderBurger())
+        orderBurger: () => dispatch(orderBurger(1))
     }
 }
 
-export default connect(mapStateToProps,mapDispatchToProps)(BurgerBox);
+export default connect(mapStateToProps,mapDispatchToProps)(BurgerCard);
