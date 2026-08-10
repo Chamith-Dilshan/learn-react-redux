@@ -2,7 +2,7 @@ import {useSelector, useDispatch} from "react-redux";
 import type { RootState } from "../redux/store";
 import {orderPizza} from "../redux";
 
-const HooksPizzaBox = () => {
+const HooksPizzaCard = () => {
     // if you are using useSelector hook, you don't need a function like map
     // mapStateToProps(). we can access current state of the redux here
     const pizzaBase = useSelector((state: RootState) => state.pizza.pizzaBase)
@@ -25,4 +25,4 @@ const HooksPizzaBox = () => {
     )
 }
 
-export default HooksPizzaBox;
+export default HooksPizzaCard;

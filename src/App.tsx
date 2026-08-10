@@ -3,11 +3,12 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
-import PizzaBox from "./components/PizzaBox.tsx";
+import PizzaBox from "./components/PizzaCard.tsx";
 import {Provider} from "react-redux";
 import {store} from "./redux/store.ts";
-import HooksPizzaBox from "./components/HooksPizzaBox.tsx";
-import BurgerBox from "./components/BurgerBox.tsx";
+import HooksPizzaCard from "./components/HooksPizzaCard.tsx";
+import BurgerBox from "./components/BurgerCard.tsx";
+import OrderManyBurgerCard from "./components/OrderManyBurgerCard.tsx";
 
 function App() {
   const [count, setCount] = useState(0)
@@ -45,7 +46,7 @@ function App() {
                 <PizzaBox/>
             </div>
             <div id="social">
-                <HooksPizzaBox />
+                <HooksPizzaCard />
             </div>
           </section>
           {/*Burger Section*/}
@@ -53,9 +54,9 @@ function App() {
               <div id="docs">
                   <BurgerBox/>
               </div>
-              {/*<div id="social">*/}
-              {/*    <HooksPizzaBox />*/}
-              {/*</div>*/}
+              <div id="social">
+                  <OrderManyBurgerCard />
+              </div>
           </section>
       </Provider>
 
