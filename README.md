@@ -83,3 +83,8 @@ pnpm i redux redux-logger redux-thunk react-redux
 ````aiignore
 pnpm install --save @types/redux-logger
 ````
+
+to use redux dev tools
+````aiignore
+pnpm install --save @redux-devtools/extension
+````
