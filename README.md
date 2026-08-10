@@ -88,3 +88,8 @@ to use redux dev tools
 ````aiignore
 pnpm install --save @redux-devtools/extension
 ````
+
+to use async functions and work with REST APIs
+````aiignore
+pnpm i axios
+````

@@ -9,6 +9,7 @@ import {store} from "./redux/store.ts";
 import HooksPizzaCard from "./components/HooksPizzaCard.tsx";
 import BurgerBox from "./components/BurgerCard.tsx";
 import OrderManyBurgerCard from "./components/OrderManyBurgerCard.tsx";
+import { ProductList } from './components/ProductList.tsx'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -57,6 +58,10 @@ function App() {
               <div id="social">
                   <OrderManyBurgerCard />
               </div>
+          </section>
+          {/*Api Section*/}
+          <section id="next-steps">
+              <ProductList />
           </section>
       </Provider>
 
