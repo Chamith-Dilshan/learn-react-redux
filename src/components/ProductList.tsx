@@ -61,35 +61,35 @@ export const ProductList: React.FC = () => {
     };
 
     return (
-        <div className="mx-auto max-w-[1000px] px-4 py-6 sm:px-6">
-            <div className="mb-6 rounded-[30px] border border-slate-200 bg-white/90 p-6 shadow-[var(--shadow)] backdrop-blur sm:p-8">
+        <div className="mx-auto max-w-200 px-4 py-6 sm:px-6">
+            <div className="mb-6 border border-slate-900 bg-transparent p-6 shadow-(--shadow) backdrop-blur sm:p-8">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h2 className="text-3xl font-semibold text-slate-950">Products</h2>
-                        <p className="mt-1 max-w-xl text-sm text-slate-600">
+                        <p className="mt-1 max-w-xl text-sm text-slate-400">
                             Manage items from the Fake Store API with a clean, scrollable card layout.
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-2 text-sm text-slate-500">
-                        {loading && <span className="rounded-2xl bg-slate-100 px-3 py-1">Loading…</span>}
-                        {error && <span className="rounded-2xl bg-rose-100 px-3 py-1 text-rose-700">{error}</span>}
-                        {success && <span className="rounded-2xl bg-emerald-100 px-3 py-1 text-emerald-700">{success}</span>}
+                        {loading && <span className=" bg-slate-100 px-3 py-1">Loading…</span>}
+                        {error && <span className=" bg-rose-100 px-3 py-1 text-rose-700">{error}</span>}
+                        {success && <span className="bg-purple-200 px-3 py-1 text-purple-700">{success}</span>}
                     </div>
                 </div>
 
                 <form
                     onSubmit={handleCreate}
-                    className="mt-6 grid gap-3 rounded-[28px] border border-slate-200 bg-slate-50 p-5 shadow-sm sm:grid-cols-[1.4fr_1fr_auto]"
+                    className="mt-6 grid gap-3 border border-slate-700 bg-transparent p-5 shadow-sm sm:grid-cols-[1.4fr_1fr_auto]"
                 >
                     <input
-                        className="h-12 rounded-2xl border border-slate-300 bg-white px-4 text-slate-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                        className="h-9 border border-slate-600 bg-gray-600 px-4 text-slate-200 outline-none transition focus:ring-2 focus:ring-purple-100"
                         placeholder="Title"
                         value={newTitle}
                         onChange={(e) => setNewTitle(e.target.value)}
                         required
                     />
                     <input
-                        className="h-12 rounded-2xl border border-slate-300 bg-white px-4 text-slate-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                        className="h-9  border border-slate-600 bg-gray-600 px-4 text-slate-200 outline-none transition focus:ring-2 focus:ring-purple-100"
                         type="number"
                         placeholder="Price"
                         value={newPrice}
@@ -98,31 +98,31 @@ export const ProductList: React.FC = () => {
                     />
                     <button
                         type="submit"
-                        className="inline-flex h-12 items-center justify-center rounded-2xl bg-purple-600 px-6 text-sm font-semibold text-white transition hover:bg-purple-700"
+                        className="counter"
                     >
                         Add product
                     </button>
                 </form>
             </div>
 
-            <div className="overflow-x-auto pb-3">
-                <div className="flex min-w-[900px] flex-col gap-4 sm:min-w-[1000px]">
+            <div className="h-1/7 overflow-y-auto pb-3">
+                <div className="flex max-w-225 flex-col gap-4 sm:max-w-250">
                     {items.map((p) => (
                         <article
                             key={p.id}
-                            className="rounded-[30px] border border-slate-200 bg-white p-5 shadow-[var(--shadow)]"
+                            className="border border-slate-200 bg-transparent p-5 shadow-(--shadow)"
                         >
                             {editingId === p.id ? (
                                 <form className="space-y-4" onSubmit={submitEdit}>
                                     <div className="grid gap-3 sm:grid-cols-2">
                                         <input
-                                            className="h-12 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-slate-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                                            className="h-9 w-full  border border-slate-600 bg-gray-600 px-4 text-slate-200 outline-none transition focus:ring-2 focus:ring-purple-100"
                                             value={editName}
                                             onChange={(e) => setEditName(e.target.value)}
                                             required
                                         />
                                         <input
-                                            className="h-12 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-slate-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                                            className="h-9 w-full  border border-slate-600 bg-gray-600 px-4 text-slate-200 outline-none transition focus:ring-2 focus:ring-purple-100"
                                             type="number"
                                             value={editPrice}
                                             onChange={(e) => setEditPrice(parseFloat(e.target.value))}
@@ -132,14 +132,14 @@ export const ProductList: React.FC = () => {
                                     <div className="flex flex-wrap gap-3 sm:justify-end">
                                         <button
                                             type="submit"
-                                            className="inline-flex h-11 items-center justify-center rounded-2xl bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-slate-800"
+                                            className="counter"
                                         >
                                             Save
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => setEditingId(null)}
-                                            className="inline-flex h-11 items-center justify-center rounded-2xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+                                            className="counter"
                                         >
                                             Cancel
                                         </button>
@@ -148,25 +148,25 @@ export const ProductList: React.FC = () => {
                             ) : (
                                 <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-start">
                                     <div>
-                                        <h3 className="text-xl font-semibold text-slate-950">{p.title}</h3>
-                                        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+                                        <h3 className="text-xl font-semibold text-white">{p.title}</h3>
+                                        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
                                             {p.description || 'No description available.'}
                                         </p>
                                         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-500">
-                                            <span className="rounded-2xl bg-slate-100 px-3 py-1">${p.price.toFixed(2)}</span>
-                                            <span className="rounded-2xl bg-purple-100 px-3 py-1 text-purple-700">{p.category}</span>
+                                            <span className=" bg-slate-100 px-3 py-1">${p.price.toFixed(2)}</span>
+                                            <span className=" bg-purple-100 px-3 py-1 text-purple-700">{p.category}</span>
                                         </div>
                                     </div>
                                     <div className="flex flex-wrap justify-end gap-3">
                                         <button
                                             onClick={() => startEdit(p)}
-                                            className="inline-flex h-11 items-center justify-center rounded-2xl bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-slate-800"
+                                            className="counter"
                                         >
                                             Edit
                                         </button>
                                         <button
                                             onClick={() => handleDelete(p.id)}
-                                            className="inline-flex h-11 items-center justify-center rounded-2xl bg-rose-600 px-5 text-sm font-semibold text-white transition hover:bg-rose-700"
+                                            className="counter"
                                         >
                                             Delete
                                         </button>

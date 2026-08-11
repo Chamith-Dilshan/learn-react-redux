@@ -93,3 +93,12 @@ to use async functions and work with REST APIs
 ````aiignore
 pnpm i axios
 ````
+
+often inside the reducer you have to copy the sate before changes.
+this is troublesome when the state is complex.
+for that you can use immer lib, although if you are 
+using redux toolkit, which you should, no need to 
+worry, it uses immer behind the back.
+````aiignore
+pnpm i immer
+````

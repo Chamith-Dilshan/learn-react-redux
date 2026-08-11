@@ -15,7 +15,7 @@ const OrderManyBurgerCard = () => {
     return(
         <div>
             <div>
-                <h2>No. of Pizza available - {burgerBase}</h2>
+                <h2>No. of Burger available - {burgerBase}</h2>
             </div>
             <div className="flex flex-row gap-5">
                 <input
