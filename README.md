@@ -99,6 +99,16 @@ BurgerCard.tsx  →  same pattern
 #### **1b. Hooks — useSelector & useDispatch**
 The cleaner, modern hooks API. No HOC boilerplate — directly access state and dispatch inside a functional component.
 
+
+````aiignore
+HooksPizzaCard.tsx  →  useSelector + useDispatch
+````
+
+#### **1c. Middleware — Logger & Thunk**
+-   **`redux-logger`** — logs every dispatched action and the resulting state change in the DevTools console (collapsed, timestamped, with diffs).
+-   **`redux-thunk`** — allows action creators to return a function (async thunk) instead of a plain object, enabling API calls before dispatching.
+
+
 ````aiignore
 HooksPizzaCard.tsx  →  useSelector + useDispatch
 ````
@@ -108,10 +118,10 @@ HooksPizzaCard.tsx  →  useSelector + useDispatch
 -   **`redux-thunk`** — allows action creators to return a function (async thunk) instead of a plain object, enabling API calls before dispatching.
 
 ````aiignore
-<<<<<<< Updated upstream
 pnpm install --save @redux-devtools/extension
 ````
-=======
+
+````
 src/redux/logger.ts    →  custom logger configuration
 src/redux/store.ts     →  applyMiddleware(logger, thunk)
 ````
