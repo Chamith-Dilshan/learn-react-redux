@@ -6,9 +6,15 @@ import './App.css'
 import PizzaBox from "./components/PizzaCard.tsx";
 import {Provider} from "react-redux";
 import {store} from "./redux/store.ts";
+import RTKStore  from "./reduxToolkit/store.ts";
 import HooksPizzaCard from "./components/HooksPizzaCard.tsx";
 import BurgerBox from "./components/BurgerCard.tsx";
 import OrderManyBurgerCard from "./components/OrderManyBurgerCard.tsx";
+import { ProductList } from './components/ProductList.tsx'
+import RTKPizzaCard from "./components/RTKPizzaCard.tsx";
+import RTKBurgerCard from "./components/RTKBurgerCard.tsx";
+import OrderManyPizzaCard from "./components/OrderManyPizzaCard.tsx";
+import {RTKProductList} from "./components/RTKProductList.tsx";
 
 function App() {
   const [count, setCount] = useState(0)
@@ -58,7 +64,35 @@ function App() {
                   <OrderManyBurgerCard />
               </div>
           </section>
+          {/*Api Section*/}
+          <section id="next-steps">
+              <ProductList />
+          </section>
       </Provider>
+
+        <Provider store={RTKStore}>
+            {/*RTK Pizza Section*/}
+            <section id="next-steps">
+                <div id="docs">
+                    <RTKPizzaCard/>
+                </div>
+                <div id="social">
+                    <RTKBurgerCard />
+                </div>
+            </section>
+            {/*RTK many Pizza Section*/}
+            <section id="next-steps">
+                <div id="docs">
+                    <OrderManyPizzaCard/>
+                </div>
+            </section>
+            {/*RTK Async Product Section*/}
+            <section id="next-steps">
+                <div id="docs">
+                    <RTKProductList/>
+                </div>
+            </section>
+        </Provider>
 
       <div className="ticks"></div>
       <section id="spacer"></section>
